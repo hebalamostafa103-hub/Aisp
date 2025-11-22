@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نظام اللاعبين - Transfer-Market ( 30 Players)</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#06b6d4;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#000000 0%, #0c0b24 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:flex;align-items:center;justify-content:center;font-weight:700;color:#022930;font-size:20px;
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+
+    .controls{display:flex;gap:12px;align-items:center}
+    .search{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:inherit}
+
+    main{max-width:1200px;margin:0 auto}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:16px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      padding:12px;
+      border-radius:var(--radius);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+
+    .thumb{width:80px;height:80px;border-radius:8px;flex:0 0 80px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .meta{flex:1}
+    .name{font-weight:700;font-size:15px;margin:0}
+    .small{font-size:13px;color:var(--muted);margin:4px 0}
+
+    .stats{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+    .chip{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted)}
+
+    footer{margin-top:20px;color:var(--muted);text-align:center}
+
+    @media (max-width:520px){
+      .card{padding:10px}
+      .thumb{width:68px;height:68px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <div class="logo">TL</div>
+        <div>
+          <h1>Transfer-Like — قاعدة بيانات اللاعبين</h1>
+          <p class="lead">صفحة تعرض لاعبين — صور ومعلومات (30 لاعب)</p>
+        </div>
+      </div>
+      <div class="controls">
+        <input class="search" placeholder="ابحث باسم اللاعب أو النادي" />
+      </div>
+    </header>
+
+    <section class="grid">
+
+      <!-- 30 player cards -->
+
+      <article class="card">
+        <div class="thumb"><img src="https://assets.goal.com/images/v3/blt2c637e4aa500eb16/GOAL%20-%20Blank%20WEB%20-%20Facebook(1508).jpeg?auto=webp&format=pjpg&width=3840&quality=60" alt="Player 1"></div>
+        <div class="meta">
+          <div class="name"> رافينيا</div>
+          <div class="small">العمر: 27 • المركز: جناح • النادي: برشلونه</div>
+          <div class="stats"><div class="chip">القيمة: €89m</div><div class="chip">الجنسية: برازيلى</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://img.youm7.com/ArticleImgs/2022/12/10/401055-%D8%A8%D9%83%D8%A7%D8%A1-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88.png" alt="Player 2"></div>
+        <div class="meta">
+          <div class="name">كريستيانو رونالدو</div>
+          <div class="small">العمر: 40 • المركز: مهاجم • النادي: النصر</div>
+          <div class="stats"><div class="chip">القيمة: €12m</div><div class="chip">الجنسية: البرتغال</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://m.media-amazon.com/images/I/71PEkfFmxDL._AC_UF1000,1000_QL80_.jpg" alt="Player 3"></div>
+        <div class="meta">
+          <div class="name">ليونيل ميسي</div>
+          <div class="small">العمر: 37 • المركز: مهاجم • النادي: إنتر ميامي</div>
+          <div class="stats"><div class="chip">القيمة: €15m</div><div class="chip">الجنسية: الأرجنتين</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://assets.goal.com/images/v3/blt4891aee65a59fda6/a8189eafd265767fe6161eb9fddcff13d61e8238.jpg?auto=webp&format=pjpg&width=3840&quality=60" alt="Player 4"></div>
+        <div class="meta">
+          <div class="name">نيمار جونيور</div>
+          <div class="small">العمر: 33 • المركز: جناح • النادي:  سانتوس </div>
+          <div class="stats"><div class="chip">القيمة: €60m</div><div class="chip">الجنسية: البرازيل</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://www.elaosboa.com/wp-content/uploads/2022/12/elaosboa27098-1.jpg" alt="Player 5"></div>
+        <div class="meta">
+          <div class="name">كيليان مبابي</div>
+          <div class="small">العمر: 25 • المركز: مهاجم • النادي: ريال مدريد</div>
+          <div class="stats"><div class="chip">القيمة: €160m</div><div class="chip">الجنسية: فرنسا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_XI_kmBEM1YMNvQ4-RLVtTzaGC9B9Rh5CbQ&s" alt="Player 6"></div>
+        <div class="meta">
+          <div class="name">أشرف حكيمي</div>
+          <div class="small">العمر: 26 • المركز: ظهير • النادي: باريس سان جيرمان</div>
+          <div class="stats"><div class="chip">القيمة: €45m</div><div class="chip">الجنسية: المغرب</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://img.youm7.com/large/20210525040159159.jpg" alt="Player 7"></div>
+        <div class="meta">
+          <div class="name">إيرلينغ هالاند</div>
+          <div class="small">العمر: 24 • المركز: مهاجم • النادي: مانشستر سيتي</div>
+          <div class="stats"><div class="chip">القيمة: €150m</div><div class="chip">الجنسية: النرويج</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://www.shorouknews.com/uploadedimages/Sections/Sports/original/paul-pogba-2021-2.jpg" alt="Player 8"></div>
+        <div class="meta">
+          <div class="name">بوغبا</div>
+          <div class="small">العمر: 30 • المركز: وسط • النادي: موناكو</div>
+          <div class="stats"><div class="chip">القيمة: €25m</div><div class="chip">الجنسية: فرنسا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://fmcdn.alqaheranews.net/eb61dc10-20f9-11f0-9737-ab0229a9db57-file-1745491821646-44887918?&w=700&compress=80&gravity=face" alt="Player 9"></div>
+        <div class="meta">
+          <div class="name">هاري كين</div>
+          <div class="small">العمر: 31 • المركز: مهاجم • النادي: بايرن ميونخ</div>
+          <div class="stats"><div class="chip">القيمة: €55m</div><div class="chip">الجنسية: إنجلترا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/e40f/live/7e3a4450-37ed-11f0-b03d-23713b9a6cf0.jpg.webp" alt="Player 10"></div>
+        <div class="meta">
+          <div class="name">لوكا مودريتش</div>
+          <div class="small">العمر: 38 • المركز: وسط • النادي: ريال مدريد</div>
+          <div class="stats"><div class="chip">القيمة: €4m</div><div class="chip">الجنسية: كرواتيا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://img.btolat.com/2025/5/27/news/371891/large.jpg" alt="Player 11"></div>
+        <div class="meta">
+          <div class="name">برونو فيرنانديز</div>
+          <div class="small">العمر: 29 • المركز: وسط هجومي • النادي: مانشستر يونايتد</div>
+          <div class="stats"><div class="chip">القيمة: €55m</div><div class="chip">الجنسية: البرتغال</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdgasH6x3nXc46IBqKeiZeP68PZFU640TEyw&s" alt="Player 12"></div>
+        <div class="meta">
+          <div class="name">أليسون بيكر</div>
+          <div class="small">العمر: 32 • المركز: حارس • النادي: ليفربول</div>
+          <div class="stats"><div class="chip">القيمة: €18m</div><div class="chip">الجنسية: البرازيل</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLbCNSxH8kGkw1rMS3HuWKaugwhURaROoe9g&s" alt="Player 13"></div>
+        <div class="meta">
+          <div class="name">جول كوندي</div>
+          <div class="small">العمر: 25 • المركز: قلب دفاع • النادي: برشلونة</div>
+          <div class="stats"><div class="chip">القيمة: €35m</div><div class="chip">الجنسية: فرنسا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRpGVn8JxLll-sqfDfrWAlzOhJP4yKDBPFJw&s" alt="Player 14"></div>
+        <div class="meta">
+          <div class="name">لامين يامال </div>
+          <div class="small">العمر: 19 • المركز: جناح • النادي:  برشلونه </div>
+          <div class="stats"><div class="chip">القيمة: €90m</div><div class="chip">الجنسية: اسبانيا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Chelsea_2_QPR_1_%2815684375751%29.jpg/250px-Chelsea_2_QPR_1_%2815684375751%29.jpg" alt="Player 15"></div>
+        <div class="meta">
+          <div class="name">إدين هازارد</div>
+          <div class="small">العمر: 34 • المركز: جناح • النادي:  معتزل</div>
+          <div class="stats"><div class="chip">القيمة: €3m</div><div class="chip">الجنسية: بلجيكا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/Raheem_Sterling_-_USA_vs_ENG_-_FIFA_WC_2022.jpg" alt="Player 16"></div>
+        <div class="meta">
+          <div class="name">رحيم سترلينج</div>
+          <div class="small">العمر: 29 • المركز: جناح • النادي: تشيلسي</div>
+          <div class="stats"><div class="chip">القيمة: €40m</div><div class="chip">الجنسية: إنجلترا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlFlaRlNI-3UapDPY8__CykYg5L1LVEyPHuQ&s" alt="Player 17"></div>
+        <div class="meta">
+          <div class="name">توني كروس</div>
+          <div class="small">العمر: 34 • المركز: وسط • النادي: ريال مدريد</div>
+          <div class="stats"><div class="chip">القيمة: €6m</div><div class="chip">الجنسية: ألمانيا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Rapha%C3%ABl_Varane_2018_%28cropped%29.jpg" alt="Player 18"></div>
+        <div class="meta">
+          <div class="name">رافائيل فاران</div>
+          <div class="small">العمر: 30 • المركز: قلب دفاع • النادي: مانشستر يونايتد</div>
+          <div class="stats"><div class="chip">القيمة: €20m</div><div class="chip">الجنسية: فرنسا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVWBAo0oS2ic4tc4TRYuYv-VyOnPaZf-RbSg&s" alt="Player 19"></div>
+        <div class="meta">
+          <div class="name">لياو  </div>
+          <div class="small">العمر: 26 • المركز: جناح • النادي: اى سى ميلان</div>
+          <div class="stats"><div class="chip">القيمة: €120m</div><div class="chip">الجنسية: البرتغال</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvjXXmXq7aXd6r6u1oNAZv1RU1YzIiqfr7Rg&s" alt="Player 20"></div>
+        <div class="meta">
+          <div class="name">بيدري </div>
+          <div class="small">العمر: 22 • المركز: وسط • النادي: برشلونه</div>
+          <div class="stats"><div class="chip">القيمة: €100m</div><div class="chip">الجنسية: اسبانيا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTsoORDkkoptZ_ZxQag69UdKOrPBNNACmqJw&s" alt="Player 21"></div>
+        <div class="meta">
+          <div class="name">جود بيلينجهام </div>
+          <div class="small">العمر: 22 • المركز: وسط • النادي: ريال مدريد</div>
+          <div class="stats"><div class="chip">القيمة: €90m</div><div class="chip">الجنسية: انجلترا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSnmVtS-xYtMoAFcUft0RFp9fsRPxeX_zQ5A&s" alt="Player 22"></div>
+        <div class="meta">
+          <div class="name">باولو ديبالا </div>
+          <div class="small">العمر: 31 • المركز: جناح • النادي: روما </div>
+          <div class="stats"><div class="chip">القيمة: €25m</div><div class="chip">الجنسية: الارجنتين</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://www.alyaum.com/uploads/imported_images/media/article/7_092xWkH.jpg" alt="Player 23"></div>
+        <div class="meta">
+          <div class="name">مانزوكيتش </div>
+          <div class="small">العمر: 34 • المركز:  مهاجم • النادي: معتزل</div>
+          <div class="stats"><div class="chip">القيمة: €9m</div><div class="chip">الجنسية: كرواتيا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://pbs.twimg.com/media/GtuWiUQXwAAzOOf.jpg" alt="Player 24"></div>
+        <div class="meta">
+          <div class="name">جوان جارسيا </div>
+          <div class="small">العمر: 21 • المركز: حارس • النادي: برشلونه</div>
+          <div class="stats"><div class="chip">القيمة: €30m</div><div class="chip">الجنسية: اسبانيا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwUfgC7r6uLXrh7iys0QWmCWq0DPU53yZTTA&s" alt="Player 25"></div>
+        <div class="meta">
+          <div class="name"> جمال موسيالا</div>
+          <div class="small">العمر: 22 • المركز: وسط هجومى • النادي: بايرن ميونح</div>
+          <div class="stats"><div class="chip">القيمة: €70m</div><div class="chip">الجنسية: المانيا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://www.mancity.com/meta/media/rj2pvlpa/stones-review.jpg?width=1620" alt="Player 26"></div>
+        <div class="meta">
+          <div class="name">جون ستونز </div>
+          <div class="small">العمر: 32 • المركز: مدافع • النادي: مان سيتى</div>
+          <div class="stats"><div class="chip">القيمة: €15m</div><div class="chip">الجنسية: إنجلترا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,c_scale,q_auto/cnnarabic/2022/06/28/images/216113.jpg" alt="Player 27"></div>
+        <div class="meta">
+          <div class="name">فرينكى دى يونج </div>
+          <div class="small">العمر: 26 • المركز: وسط • النادي: برشلونه</div>
+          <div class="stats"><div class="chip">القيمة: €60m</div><div class="chip">الجنسية: هولندا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://cdn.al-ain.com/lg/images/2023/4/17/163-160411-arjen-robben-rotterdam-marathon-under-three-hours_700x400.jpg" alt="Player 28"></div>
+        <div class="meta">
+          <div class="name">روبن </div>
+          <div class="small">العمر: 37 • المركز: جناح  • النادي: معتزل</div>
+          <div class="stats"><div class="chip">القيمة: €9m</div><div class="chip">الجنسية: هولندا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://fmcdn.alqaheranews.net/b7517f10-c2c6-11f0-9971-5f4733af40e0-file-1763281918333-437197223?&w=700&compress=80&gravity=face" alt="Player 29"></div>
+        <div class="meta">
+          <div class="name">روبرت ليفاندوفسكي  </div>
+          <div class="small">العمر: 35 • المركز: مهاجم • النادي: برشلونه</div>
+          <div class="stats"><div class="chip">القيمة: €40m</div><div class="chip">الجنسية: بولندا</div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img src="https://static.srpcdigital.com/styles/1037xauto/public/2025-09/1191658.jpeg.webp" alt="Player 30"></div>
+        <div class="meta">
+          <div class="name">لويس سواريز </div>
+          <div class="small">العمر: 35 • المركز: مهاجم  • النادي: انتر ميامى</div>
+          <div class="stats"><div class="chip">القيمة: €7m</div><div class="chip">الجنسية: اوروغواى</div></div>
+        </div>
+      </article>
+
+    </section>
+
+    <footer>
+    </footer>
+  </main>
+</body>
+</html>
